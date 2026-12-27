@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import qs.basalt.bar.calendar
-import qs.basalt.theme
+import qs.desktop.bar.calendar
+import qs.desktop.theme
 
 // Center clock module: a clickable pill showing the date/time. Clicking (or
 // scrolling) toggles/pages the calendar dropdown anchored beneath it. Replaces

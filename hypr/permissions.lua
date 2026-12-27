@@ -2,7 +2,7 @@
 -- the screen needs naming. These are the nix-built ones, matched as patterns on
 -- their store paths (the hashes change on every rebuild or upgrade). A host with
 -- a capturing program from elsewhere adds an hl.permission for it, by its
--- binary path, after basalt.setup().
+-- binary path, after desktop.setup().
 --
 -- The patterns are RE2, matched with FullMatch against the requesting process'
 -- binary path. RE2 gives `%` no special meaning, so a literal dot has to be

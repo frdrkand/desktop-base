@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Shared dropdown for bar modules: an opaque, rounded card anchored under the
 // clicked module item. Declare content directly inside a BarPopup {} — children

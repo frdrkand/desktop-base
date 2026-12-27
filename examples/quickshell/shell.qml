@@ -1,7 +1,7 @@
 import Quickshell
-import qs.basalt
+import qs.desktop
 
-// A host's shell: Basalt, and room for anything of the host's own beside it.
+// A host's shell: desktop-base, and room for anything of the host's own beside it.
 ShellRoot {
-  Basalt {}
+  Desktop {}
 }

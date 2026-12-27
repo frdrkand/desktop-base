@@ -4,9 +4,9 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Io
 import qs
-import qs.basalt.settings
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.settings
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Application launcher: a search box over a single flat result list where
 // applications, power actions, settings pages, and a live math result coexist

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Audio page of the Settings window: every output and input device in one list,
 // each with its own volume slider and mute, plus which one is the default.

@@ -38,7 +38,7 @@
 --
 -- Weights the digits can't express work from a terminal:
 --
---   hyprctl eval 'require("basalt.columns").set("40 35 25")'
+--   hyprctl eval 'require("desktop.columns").set("40 35 25")'
 --
 -- The numbers are relative ("1 2 1" is 25/50/25), and "dwindle" switches back.
 --

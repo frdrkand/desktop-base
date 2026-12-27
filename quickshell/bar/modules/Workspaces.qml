@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Left-side workspace pips for THIS bar's monitor. Persistent workspaces mean all
 // slots always exist; which ids belong to this output comes from the Display

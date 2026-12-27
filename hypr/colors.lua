@@ -1,9 +1,9 @@
--- Border and group colours, from the base16 palette: basalt.setup()'s
--- `palette`, or Basalt's own (palette.lua).
+-- Border and group colours, from the base16 palette: desktop.setup()'s
+-- `palette`, or desktop-base's own (palette.lua).
 --
 -- LOADED LAST, and it has to be: these override the `general` and `group`
 -- blocks set in look-and-feel.lua. See the order in init.lua.
-local palette = require("basalt.config").get().palette
+local palette = require("desktop.config").get().palette
 
 --
 -- active_border is base04 and inactive_border is base02 at 70% alpha — a plain

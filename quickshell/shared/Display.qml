@@ -9,7 +9,7 @@ import Quickshell.Io
 // SUPER+<n> chords.
 //
 // Hyprland's side decides it (hypr/display.lua, declared or derived) and writes
-// the result at every config load to $XDG_RUNTIME_DIR/basalt-display.state, one
+// the result at every config load to $XDG_RUNTIME_DIR/desktop-display.state, one
 // line per monitor in layout order:
 //
 //     <connector> <first workspace id> <workspace count>
@@ -36,7 +36,7 @@ Singleton {
 
   FileView {
     id: state
-    path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/basalt-display.state"
+    path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/desktop-display.state"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()

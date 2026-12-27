@@ -1,19 +1,19 @@
 import Quickshell
 import Quickshell.Io
-import qs.basalt.bar
-import qs.basalt.overlays
-import qs.basalt.settings
-import qs.basalt.updates
+import qs.desktop.bar
+import qs.desktop.overlays
+import qs.desktop.settings
+import qs.desktop.updates
 
-// Basalt's shell: the bar, the overlays and windows, and the IPC targets
+// desktop-base's shell: the bar, the overlays and windows, and the IPC targets
 // Hyprland drives them through (`qs ipc call <target> <fn>`). A host's
 // shell.qml places it, beside anything of its own:
 //
 //   import Quickshell
-//   import qs.basalt
+//   import qs.desktop
 //
 //   ShellRoot {
-//     Basalt {}
+//     Desktop {}
 //   }
 //
 // The on-demand widgets are hidden until toggled.

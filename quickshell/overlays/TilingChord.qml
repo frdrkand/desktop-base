@@ -3,8 +3,8 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import qs.basalt.bar.modules
-import qs.basalt.theme
+import qs.desktop.bar.modules
+import qs.desktop.theme
 
 // Popup for the tiling chord (TILING CHORD in hypr/binds.lua). It draws the
 // slices as they are typed, using the same picture as the bar's layout icon

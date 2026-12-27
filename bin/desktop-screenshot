@@ -4,7 +4,7 @@
 # In satty, Ctrl+S saves to ~/Pictures/Screenshots and Ctrl+C copies to the
 # clipboard; satty exits after either (--early-exit).
 #
-# Usage: basalt-screenshot {region|all|focused}
+# Usage: desktop-screenshot {region|all|focused}
 #   region  - drag-select an area (slurp)
 #   all     - every monitor, stitched
 #   focused - the monitor the mouse/focus is currently on

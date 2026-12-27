@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
-import qs.basalt.bar
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Bluetooth module. State is read reactively from Quickshell.Bluetooth; actions go
 // through bluetoothctl. Hidden when there's no adapter. Left-click opens a popup

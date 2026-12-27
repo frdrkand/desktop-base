@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.basalt.bar
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Memory module. Icon + used percentage, tinted by Theme.loadTone. Click opens a
 // popup with the used/total split, what is still available and cached, and swap

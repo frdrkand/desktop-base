@@ -3,9 +3,9 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
-import qs.basalt.settings.pages
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.settings.pages
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Standalone Settings window: a real toplevel (FloatingWindow, not a layer-shell
 // overlay) so it can be moved, resized and left open beside other windows. A left

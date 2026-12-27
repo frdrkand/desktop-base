@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import qs.basalt.bar
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.theme
 
 // Network module. Quickshell.Networking is heavy/unstable in 0.3.0, so this polls
 // nmcli (matches the repo's script-driven approach). Shows wifi SSID / ethernet /

@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import qs
-import qs.basalt.bar.modules
-import qs.basalt.theme
-import qs.basalt.updates
+import qs.desktop.bar.modules
+import qs.desktop.theme
+import qs.desktop.updates
 
 // Persistent top status bar — one PanelWindow per monitor (Variants over
 // Quickshell.screens), so each bar shows only its own output's modules. Left:

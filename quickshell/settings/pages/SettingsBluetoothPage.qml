@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Bluetooth page of the Settings window — our replacement for blueman-manager.
 // Lifted from the old BluetoothManager overlay: state is read reactively from

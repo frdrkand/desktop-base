@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.UPower
-import qs.basalt.bar
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.theme
 
 // Battery module (UPower). Hidden on desktops (no laptop battery). Icon + percent
 // tinted by threshold (crit <=15, warn <=30, charging = success). Click opens a

@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
-import qs.basalt.theme
+import qs.desktop.theme
 
 // The column layout of the workspace shown on THIS bar's monitor, drawn as a
 // small picture of the slices (ColumnsPicture.qml). Nothing for dwindle: the

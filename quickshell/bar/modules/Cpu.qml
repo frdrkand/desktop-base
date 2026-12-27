@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.basalt.bar
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.shared
+import qs.desktop.theme
 
 // CPU module. Icon + aggregate utilisation, tinted by Theme.loadTone. Click opens
 // a popup with the load averages and a per-core meter grid.

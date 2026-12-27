@@ -22,7 +22,7 @@ run = "remove --permanently"
 [[mgr.prepend_keymap]]
 desc = "Go to removable media"
 on = ["g", "m"]
-run = "plugin basalt-media"
+run = "plugin desktop-media"
 
 [[mgr.prepend_keymap]]
 desc = "Help (keybindings)"

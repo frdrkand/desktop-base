@@ -1,21 +1,21 @@
-# Basalt as a NixOS module: the whole desktop from one `basalt` option set.
+# desktop-base as a NixOS module: the whole desktop from one `desktop` option set.
 #
-#   imports = [ inputs.basalt.nixosModules.default ];
-#   basalt = {
+#   imports = [ inputs.desktop-base.nixosModules.default ];
+#   desktop = {
 #     enable = true;
 #     display.outputs = [ { name = "DP-1"; mode = "2560x1440@60"; position = "0x0"; } ];
 #     updates.status = [ "snout" "has-updates" "--json" ];
 #   };
 #
 # Every program is wrapped so its config comes from the store (built from
-# Basalt's files, recoloured into `basalt.theme`) and nothing under ~/.config
+# desktop-base's files, recoloured into `desktop.theme`) and nothing under ~/.config
 # is read, except where GTK and Qt leave no other way: those few files are
 # linked into $HOME by systemd user tmpfiles, re-applied on every switch.
 #
-# Each piece can be turned off (`basalt.<piece>.enable = false`) for a host
+# Each piece can be turned off (`desktop.<piece>.enable = false`) for a host
 # that provides it some other way. The login screen, the user's login shell and
 # default applications stay the host's.
-basaltLib:
+desktopLib:
 {
   config,
   lib,
@@ -30,29 +30,29 @@ let
     mkMerge
     types
     ;
-  cfg = config.basalt;
-  basalt = basaltLib;
+  cfg = config.desktop;
+  desktop = desktopLib;
   t = cfg.theme;
 
   themed =
     src:
-    basalt.recolorFile {
+    desktop.recolorFile {
       inherit pkgs src;
       inherit (t) palette fonts;
     };
   themedDir =
     src: name:
-    basalt.recolorDir {
+    desktop.recolorDir {
       inherit pkgs src name;
       inherit (t) palette fonts;
     };
-  wrap = args: basalt.wrapPackage ({ inherit pkgs; } // args);
+  wrap = args: desktop.wrapPackage ({ inherit pkgs; } // args);
 
   piece = description: {
     enable = mkOption {
       type = types.bool;
       default = true;
-      description = "Whether Basalt provides ${description}.";
+      description = "Whether desktop-base provides ${description}.";
     };
   };
 
@@ -109,25 +109,25 @@ let
       blank-when-locked = ''
         listener {
             timeout = ${toString cfg.idle.timeout}
-            on-timeout = basalt-dpms off-if-locked
-            on-resume = basalt-dpms on
+            on-timeout = desktop-dpms off-if-locked
+            on-resume = desktop-dpms on
         }
       '';
       none = "";
     }
     .${cfg.idle.action};
 
-  scripts = basalt.scripts { inherit pkgs; };
+  scripts = desktop.scripts { inherit pkgs; };
 in
 {
-  options.basalt = {
-    enable = mkEnableOption "Basalt, the Hyprland and quickshell desktop";
+  options.desktop = {
+    enable = mkEnableOption "desktop-base, the Hyprland and quickshell desktop";
 
     theme = {
       palette = mkOption {
         type = types.attrsOf types.str;
-        default = basalt.theme.palette;
-        description = "The base16 palette, as bare six-digit hex (no '#'). Default: Basalt's theme.json.";
+        default = desktop.theme.palette;
+        description = "The base16 palette, as bare six-digit hex (no '#'). Default: desktop-base's theme.json.";
       };
       fonts = mkOption {
         type = types.submodule {
@@ -138,17 +138,17 @@ in
             size = mkOption { type = types.int; };
           };
         };
-        default = basalt.theme.fonts;
+        default = desktop.theme.fonts;
         description = "The UI, monospace and glyph faces, and the base size.";
       };
       cursor = {
         name = mkOption {
           type = types.str;
-          default = basalt.theme.cursor.name;
+          default = desktop.theme.cursor.name;
         };
         size = mkOption {
           type = types.int;
-          default = basalt.theme.cursor.size;
+          default = desktop.theme.cursor.size;
         };
         package = mkOption {
           type = types.package;
@@ -165,7 +165,7 @@ in
         The monitors, in layout order: the order is the monitor number in the
         SUPER+<n> chords and the order workspace ids are handed out in. Null:
         derived from what is connected (the built-in panel first), which is
-        what a laptop wants. See Basalt's hypr/config.lua.
+        what a laptop wants. See desktop-base's hypr/config.lua.
       '';
     };
 
@@ -184,12 +184,12 @@ in
       settings = mkOption {
         type = types.attrs;
         default = { };
-        description = "More options for basalt.setup() (hypr/config.lua), over what the module derives.";
+        description = "More options for desktop.setup() (hypr/config.lua), over what the module derives.";
       };
       extraConfig = mkOption {
         type = types.lines;
         default = "";
-        description = "Lua run after basalt.setup(): the host's own binds, rules and settings.";
+        description = "Lua run after desktop.setup(): the host's own binds, rules and settings.";
       };
       withUWSM = mkOption {
         type = types.bool;
@@ -220,7 +220,7 @@ in
       status = mkOption {
         type = types.listOf types.str;
         default = [ ];
-        description = "The updates pill's command (Basalt's updates protocol). Empty: no pill.";
+        description = "The updates pill's command (desktop-base's updates protocol). Empty: no pill.";
       };
       details = mkOption {
         type = types.listOf types.str;
@@ -248,7 +248,7 @@ in
           }
         '';
         defaultText = "the wallpaper, frosted";
-        description = "hyprlock config after Basalt's look: the background, an auth block.";
+        description = "hyprlock config after desktop-base's look: the background, an auth block.";
       };
     };
 
@@ -294,7 +294,7 @@ in
       extraConfig = mkOption {
         type = types.lines;
         default = "";
-        description = "dunst ini after Basalt's; a section named again merges.";
+        description = "dunst ini after desktop-base's; a section named again merges.";
       };
     };
     kitty = piece "the terminal (kitty)" // {
@@ -308,7 +308,7 @@ in
       extraConfig = mkOption {
         type = types.lines;
         default = "";
-        description = "zsh run between Basalt's init.zsh and finish.zsh.";
+        description = "zsh run between desktop-base's init.zsh and finish.zsh.";
       };
     };
     yazi = piece "the file manager (yazi)";
@@ -331,8 +331,8 @@ in
 
   config = mkIf cfg.enable (mkMerge [
     {
-      basalt.build = {
-        hyprland = basalt.hyprlandConfig {
+      desktop.build = {
+        hyprland = desktop.hyprlandConfig {
           inherit pkgs;
           settings = lib.recursiveUpdate (
             {
@@ -346,7 +346,7 @@ in
           inherit (cfg.hyprland) extraConfig;
         };
 
-        quickshell = basalt.quickshellConfig {
+        quickshell = desktop.quickshellConfig {
           inherit pkgs;
           inherit (cfg.shell) host extraFiles;
           settings = {
@@ -359,7 +359,7 @@ in
           // cfg.shell.settings;
         };
 
-        wallpaper = basalt.wallpaper {
+        wallpaper = desktop.wallpaper {
           inherit pkgs;
           inherit (t) palette;
           inherit (cfg.wallpaper) width height;
@@ -394,7 +394,7 @@ in
       };
 
       environment.systemPackages = with pkgs; [
-        scripts # basalt-screenshot (SUPER+S), basalt-dpms (hypridle)
+        scripts # desktop-screenshot (SUPER+S), desktop-dpms (hypridle)
         grim
         slurp
         satty
@@ -430,7 +430,7 @@ in
           bins.hyprlock = [
             "--add-flags"
             "--config ${
-              basalt.hyprlockConf {
+              desktop.hyprlockConf {
                 inherit pkgs;
                 inherit (t) palette fonts;
                 inherit (cfg.lock) extraConfig;
@@ -448,7 +448,7 @@ in
           bins.hypridle = [
             "--add-flags"
             "--config ${
-              basalt.hypridleConf {
+              desktop.hypridleConf {
                 inherit pkgs;
                 extraConfig = idleListener + cfg.idle.extraConfig;
               }
@@ -465,7 +465,7 @@ in
           bins.hyprpaper = [
             "--add-flags"
             "--config ${
-              basalt.hyprpaperConf {
+              desktop.hyprpaperConf {
                 inherit pkgs;
                 wallpaper = cfg.build.wallpaper;
               }
@@ -482,7 +482,7 @@ in
           bins.dunst = [
             "--add-flags"
             "-config ${
-              basalt.dunstrc {
+              desktop.dunstrc {
                 inherit pkgs;
                 inherit (t) palette fonts;
                 inherit (cfg.notifications) extraConfig;
@@ -496,7 +496,7 @@ in
 
     (mkIf cfg.kitty.enable {
       # A config directory rather than --config, which would land in front of
-      # `kitty +kitten …` and `+runpy` and break them: Basalt's kitty.conf,
+      # `kitty +kitten …` and `+runpy` and break them: desktop-base's kitty.conf,
       # with the host's extraConfig as a kitty.d/ drop-in, as on a plain host.
       environment.systemPackages = [
         (wrap {
@@ -504,7 +504,7 @@ in
           bins.kitty = [
             "--set"
             "KITTY_CONFIG_DIRECTORY"
-            "${pkgs.runCommand "basalt-kitty-config" { } (
+            "${pkgs.runCommand "desktop-kitty-config" { } (
               ''
                 install -Dm644 ${themed ../kitty/kitty.conf} $out/kitty.conf
               ''
@@ -531,7 +531,7 @@ in
     })
 
     (mkIf cfg.zsh.enable {
-      # Basalt's init.zsh and finish.zsh, with oh-my-zsh and the two plugins
+      # desktop-base's init.zsh and finish.zsh, with oh-my-zsh and the two plugins
       # from the store, around the host's extraConfig. NixOS' own oh-my-zsh,
       # autosuggestions and syntax highlighting are left off: these replace
       # them.
@@ -542,9 +542,9 @@ in
         # default promptInit runs `prompt suse` after it, which would win.
         promptInit = "";
         interactiveShellInit = ''
-          BASALT_OMZ=${pkgs.oh-my-zsh}/share/oh-my-zsh
-          BASALT_ZSH_AUTOSUGGEST=${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-          BASALT_ZSH_HIGHLIGHT=${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+          DESKTOP_OMZ=${pkgs.oh-my-zsh}/share/oh-my-zsh
+          DESKTOP_ZSH_AUTOSUGGEST=${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+          DESKTOP_ZSH_HIGHLIGHT=${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
           source ${../zsh/init.zsh}
           ${cfg.zsh.extraConfig}
           source ${../zsh/finish.zsh}
@@ -559,7 +559,7 @@ in
           bins.yazi = [
             "--set"
             "YAZI_CONFIG_HOME"
-            "${themedDir ../yazi "basalt-yazi-config"}"
+            "${themedDir ../yazi "desktop-yazi-config"}"
           ];
         })
         # yazi in kitty for a folder, as an "Open with" choice; nautilus is the
@@ -591,13 +591,13 @@ in
 
     (mkIf cfg.gtk.enable {
       # GTK reads gtk.css only from ~/.config (libadwaita apps nothing else), so
-      # the four files are linked there; see Basalt's gtk/README.md.
+      # the four files are linked there; see desktop-base's gtk/README.md.
       programs.dconf.profiles.user.databases = [
         {
           settings."org/gnome/desktop/interface" = {
-            gtk-theme = basalt.theme.gtkTheme;
-            color-scheme = basalt.theme.colorScheme;
-            icon-theme = basalt.theme.icons;
+            gtk-theme = desktop.theme.gtkTheme;
+            color-scheme = desktop.theme.colorScheme;
+            icon-theme = desktop.theme.icons;
             cursor-theme = t.cursor.name;
             cursor-size = lib.gvariant.mkInt32 t.cursor.size;
             font-name = "${t.fonts.ui} ${toString t.fonts.size}";
@@ -608,7 +608,7 @@ in
       ];
       systemd.user.tmpfiles.rules =
         let
-          gtk = themedDir ../gtk "basalt-gtk";
+          gtk = themedDir ../gtk "desktop-gtk";
         in
         map (f: "L+ %h/.config/${f} - - - - ${gtk}/${f}") [
           "gtk-3.0/gtk.css"
@@ -657,7 +657,7 @@ in
         # Only Onest, not the whole ~2GB collection.
         (google-fonts.override { fonts = [ t.fonts.ui ]; })
       ];
-      # The same defaults as Basalt's fontconfig/50-basalt.conf.
+      # The same defaults as desktop-base's fontconfig/50-desktop.conf.
       fonts.fontconfig.defaultFonts = {
         sansSerif = [
           t.fonts.ui
@@ -717,7 +717,7 @@ in
           bins.qalc = [
             "--set"
             "XDG_CONFIG_HOME"
-            "${pkgs.runCommand "basalt-qalc-config" { } ''
+            "${pkgs.runCommand "desktop-qalc-config" { } ''
               install -Dm644 ${../qalculate/qalc.cfg} $out/qalculate/qalc.cfg
             ''}"
           ];

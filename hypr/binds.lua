@@ -35,14 +35,14 @@
 -- digit per monitor: one per declared output, or display.maxMonitors when the
 -- layout is derived (config.lua).
 --
--- A host adds its own binds after basalt.setup(); to take one of these over,
+-- A host adds its own binds after desktop.setup(); to take one of these over,
 -- hl.unbind it first.
 --
 -- ---------------------------------------------------------------------------
 
-local programs = require("basalt.programs")
-local display  = require("basalt.display")
-local columns  = require("basalt.columns")
+local programs = require("desktop.programs")
+local display  = require("desktop.display")
+local columns  = require("desktop.columns")
 local terminal, fileManager, screenshot = programs.terminal, programs.fileManager, programs.screenshot
 local qsIpc = programs.ipc
 

@@ -8,7 +8,7 @@
 # yellow, which disktree uses for the selection, the main action and the
 # space a removal frees. The accent's hue also tints the age view.
 # gpui-omarchy derives the rest itself: the inset from these, square corners,
-# and the monospace face from fontconfig (Basalt's mono).
+# and the monospace face from fontconfig (desktop-base's mono).
 
 mode = "dark"
 background = "#141817"

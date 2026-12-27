@@ -9,9 +9,9 @@ import qs
 // the details window (UpdatesWindow.qml). A singleton because Bar.qml is a
 // Variants over the screens: held in the pill, this would poll once per monitor.
 //
-// Basalt knows no package manager. The host names three commands
+// desktop-base knows no package manager. The host names three commands
 // (HostConfig.qml), each printing one JSON document in the formats described
-// under "The updates protocol" in Basalt's README:
+// under "The updates protocol" in desktop-base's README:
 //
 //   updatesStatus   polled for the pill: available, busy, checkedAt, error, and
 //                   optionally startedAt and progress

@@ -16,7 +16,7 @@
 -- the panel. (With the panel absent, the first external takes its place.)
 --
 -- THE SHELL READS THE RESULT. Every load writes the layout to
--- $XDG_RUNTIME_DIR/basalt-display.state, one line per monitor in layout order:
+-- $XDG_RUNTIME_DIR/desktop-display.state, one line per monitor in layout order:
 --
 --     <connector> <first workspace id> <workspace count>
 --
@@ -24,9 +24,9 @@
 -- follow this file's decisions instead of repeating its rule.
 local M = {}
 
-local cfg = require("basalt.config").get().display
+local cfg = require("desktop.config").get().display
 
-local stateFile = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/basalt-display.state"
+local stateFile = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/desktop-display.state"
 
 M.declared = cfg.outputs ~= nil
 

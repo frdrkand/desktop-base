@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Details window for the bar's Updates pill: what checking is doing, and every
 // update, part by part. A real toplevel rather than a layer-shell overlay, for
@@ -16,7 +16,7 @@ import qs.basalt.theme
 // It never applies anything. With an updatesCheck command it has a "Check now"
 // button; without one, nothing on it can start work.
 //
-// Instantiated once in Basalt.qml and handed to the bar, not owned by the
+// Instantiated once in Desktop.qml and handed to the bar, not owned by the
 // pill — Bar.qml is a Variants over the screens, so a window per pill would mean
 // one window per monitor.
 Scope {

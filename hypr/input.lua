@@ -1,10 +1,10 @@
 -- Keyboard layout, pointer behaviour and touchpad gestures. The layout and the
--- touchpad come from basalt.setup()'s `keyboard` and `touchpad` (config.lua).
+-- touchpad come from desktop.setup()'s `keyboard` and `touchpad` (config.lua).
 -- Per-device overrides: https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/
 --
 -- A login screen has a keyboard setting of its own; this one only applies once
 -- Hyprland is running.
-local cfg = require("basalt.config").get()
+local cfg = require("desktop.config").get()
 local kb = cfg.keyboard
 
 hl.config({
