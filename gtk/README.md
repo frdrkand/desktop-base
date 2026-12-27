@@ -23,7 +23,7 @@ libadwaita's named colours (`@window_bg_color`, `@accent_bg_color` …). Each
   relative to the importing file). The Nix module links store copies with
   systemd user tmpfiles, re-applied on every switch.
 - **The settings** (theme, dark preference, icons, cursor, fonts) live in
-  `org.gnome.desktop.interface`: `bin/basalt-gsettings` sets them, or the Nix
+  `org.gnome.desktop.interface`: `bin/desktop-gsettings` sets them, or the Nix
   module's dconf profile. Install adw-gtk3, Papirus and Bibata.
 
 ## Qt: qt6ct

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.UPower
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Power page of the Settings window: the first thing in this config to actually
 // use power-profiles-daemon, when the host runs it.

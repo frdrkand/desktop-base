@@ -1,17 +1,17 @@
-# `nix flake check`: Basalt against itself, through the same builders a host
+# `nix flake check`: desktop-base against itself, through the same builders a host
 # uses, so what is checked here is what a host gets.
 {
   pkgs,
   nixpkgs,
-  basalt,
+  desktop,
   module,
 }:
 let
   inherit (pkgs) lib;
-  inherit (basalt) theme;
+  inherit (desktop) theme;
 
   # The example host's settings, both ways a display can be described.
-  derived = basalt.hyprlandConfig {
+  derived = desktop.hyprlandConfig {
     inherit pkgs;
     settings = {
       display.maxMonitors = 2;
@@ -19,7 +19,7 @@ let
     };
     extraConfig = builtins.readFile ../examples/hypr/hyprland.lua;
   };
-  declared = basalt.hyprlandConfig {
+  declared = desktop.hyprlandConfig {
     inherit pkgs;
     settings = {
       display.outputs = [
@@ -35,7 +35,7 @@ let
           workspaces = 4;
         }
       ];
-      programs.screenshot = "${basalt.scripts { inherit pkgs; }}/bin/basalt-screenshot";
+      programs.screenshot = "${desktop.scripts { inherit pkgs; }}/bin/desktop-screenshot";
       autostart = [
         "hyprpaper"
         "dunst"
@@ -44,11 +44,11 @@ let
     };
   };
 
-  shell = basalt.quickshellConfig {
+  shell = desktop.quickshellConfig {
     inherit pkgs;
     host = ../examples/quickshell/Host.qml;
   };
-  generatedShell = basalt.quickshellConfig {
+  generatedShell = desktop.quickshellConfig {
     inherit pkgs;
     settings = {
       palette = theme.palette;
@@ -69,7 +69,7 @@ let
 
   # theme.json is the canonical palette; these files repeat it in their own
   # syntax, and must not drift from it.
-  palette = pkgs.runCommand "basalt-palette-agrees" { } ''
+  palette = pkgs.runCommand "desktop-palette-agrees" { } ''
     fail=0
     check() { grep -qF -- "$2" "$1" || { echo "$1: missing $2"; fail=1; }; }
     ${lib.concatStrings (
@@ -106,14 +106,14 @@ let
     done
     # The faces in fontconfig and the gsettings script.
     for face in "${theme.fonts.ui}" "${theme.fonts.mono}"; do
-      check ${../fontconfig/50-basalt.conf} "<family>$face</family>"
+      check ${../fontconfig/50-desktop.conf} "<family>$face</family>"
     done
-    check ${../bin/basalt-gsettings} "font-name '${theme.fonts.ui} ${toString theme.fonts.size}'"
-    check ${../bin/basalt-gsettings} "monospace-font-name '${theme.fonts.mono} ${toString theme.fonts.size}'"
-    check ${../bin/basalt-gsettings} "gtk-theme '${theme.gtkTheme}'"
-    check ${../bin/basalt-gsettings} "icon-theme '${theme.icons}'"
-    check ${../bin/basalt-gsettings} "cursor-theme '${theme.cursor.name}'"
-    check ${../bin/basalt-gsettings} "cursor-size ${toString theme.cursor.size}"
+    check ${../bin/desktop-gsettings} "font-name '${theme.fonts.ui} ${toString theme.fonts.size}'"
+    check ${../bin/desktop-gsettings} "monospace-font-name '${theme.fonts.mono} ${toString theme.fonts.size}'"
+    check ${../bin/desktop-gsettings} "gtk-theme '${theme.gtkTheme}'"
+    check ${../bin/desktop-gsettings} "icon-theme '${theme.icons}'"
+    check ${../bin/desktop-gsettings} "cursor-theme '${theme.cursor.name}'"
+    check ${../bin/desktop-gsettings} "cursor-size ${toString theme.cursor.size}"
     [ $fail = 0 ] && touch $out
   '';
 
@@ -132,7 +132,7 @@ let
             fsType = "ext4";
           };
           system.stateVersion = "26.05";
-          basalt = {
+          desktop = {
             enable = true;
             display.outputs = [
               {
@@ -153,56 +153,56 @@ let
     }).config;
 in
 {
-  hyprland-derived = basalt.verifyHyprland {
+  hyprland-derived = desktop.verifyHyprland {
     inherit pkgs;
     config = derived;
   };
-  hyprland-declared = basalt.verifyHyprland {
+  hyprland-declared = desktop.verifyHyprland {
     inherit pkgs;
     config = declared;
   };
-  quickshell = basalt.lintQuickshell {
+  quickshell = desktop.lintQuickshell {
     inherit pkgs;
     config = shell;
   };
-  quickshell-generated = basalt.lintQuickshell {
+  quickshell-generated = desktop.lintQuickshell {
     inherit pkgs;
     config = generatedShell;
   };
   inherit palette;
   shellcheck =
-    pkgs.runCommand "basalt-bin-shellchecked" { nativeBuildInputs = [ pkgs.shellcheck ]; }
+    pkgs.runCommand "desktop-bin-shellchecked" { nativeBuildInputs = [ pkgs.shellcheck ]; }
       ''
         shellcheck -S warning ${../bin}/*
         touch $out
       '';
-  zsh = pkgs.runCommand "basalt-zsh-parses" { nativeBuildInputs = [ pkgs.zsh ]; } ''
+  zsh = pkgs.runCommand "desktop-zsh-parses" { nativeBuildInputs = [ pkgs.zsh ]; } ''
     zsh -n ${../zsh/init.zsh}
     zsh -n ${../zsh/finish.zsh}
     touch $out
   '';
   module = system.system.build.toplevel;
-  module-hyprland = basalt.verifyHyprland {
+  module-hyprland = desktop.verifyHyprland {
     inherit pkgs;
-    config = system.basalt.build.hyprland;
+    config = system.desktop.build.hyprland;
   };
-  module-quickshell = basalt.lintQuickshell {
+  module-quickshell = desktop.lintQuickshell {
     inherit pkgs;
-    config = system.basalt.build.quickshell;
+    config = system.desktop.build.quickshell;
   };
-  scripts = basalt.scripts { inherit pkgs; };
-  wallpaper = basalt.wallpaper {
+  scripts = desktop.scripts { inherit pkgs; };
+  wallpaper = desktop.wallpaper {
     inherit pkgs;
     width = 640;
     height = 360;
   };
-  confs = pkgs.linkFarm "basalt-confs" {
-    "hyprlock.conf" = basalt.hyprlockConf { inherit pkgs; };
-    "hypridle.conf" = basalt.hypridleConf { inherit pkgs; };
-    "hyprpaper.conf" = basalt.hyprpaperConf {
+  confs = pkgs.linkFarm "desktop-confs" {
+    "hyprlock.conf" = desktop.hyprlockConf { inherit pkgs; };
+    "hypridle.conf" = desktop.hypridleConf { inherit pkgs; };
+    "hyprpaper.conf" = desktop.hyprpaperConf {
       inherit pkgs;
       wallpaper = "/dev/null";
     };
-    "dunstrc" = basalt.dunstrc { inherit pkgs; };
+    "dunstrc" = desktop.dunstrc { inherit pkgs; };
   };
 }

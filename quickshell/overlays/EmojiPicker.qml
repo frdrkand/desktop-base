@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Io
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Emoji / icon picker: a search bar over a scrollable grid, with All / Emoji /
 // Icons tabs that switch between color emoji and Nerd Font glyph icons.
@@ -84,19 +84,19 @@ Scope {
   }
   function setTab(t) { tab = t; selectedIndex = 0; setQuery(query); }
 
-  // Quickshell.shellDir is the directory this config was loaded from, and Basalt
-  // always sits at basalt/ in it (that is what `import qs.basalt` names), so the
+  // Quickshell.shellDir is the directory this config was loaded from, and desktop-base
+  // always sits at desktop/ in it (that is what `import qs.desktop` names), so the
   // data files are found wherever the shell lives: the nix store, a checkout, or
   // ~/.config/quickshell.
   FileView {
     id: emojiFile
-    path: Quickshell.shellDir + "/basalt/data/emoji.json"
+    path: Quickshell.shellDir + "/desktop/data/emoji.json"
     blockLoading: true
   }
 
   FileView {
     id: glyphFile
-    path: Quickshell.shellDir + "/basalt/data/glyphs.json"
+    path: Quickshell.shellDir + "/desktop/data/glyphs.json"
     blockLoading: true
   }
 

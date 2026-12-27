@@ -1,7 +1,7 @@
 -- The programs the config launches: what the binds reach for, and what starts
--- with the session. All of it comes from basalt.setup()'s `programs` and
+-- with the session. All of it comes from desktop.setup()'s `programs` and
 -- `autostart` (config.lua).
-local cfg = require("basalt.config").get()
+local cfg = require("desktop.config").get()
 
 local M = {}
 

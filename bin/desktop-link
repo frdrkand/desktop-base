@@ -1,33 +1,33 @@
 #!/usr/bin/env bash
-# Puts Basalt's shared files in place under $HOME, for a host that uses plain
-# files rather than the NixOS module: everything is a symlink into this Basalt
-# checkout, so editing Basalt (or moving it to another revision) is all an
+# Puts desktop-base's shared files in place under $HOME, for a host that uses plain
+# files rather than the NixOS module: everything is a symlink into this desktop-base
+# checkout, so editing desktop-base (or moving it to another revision) is all an
 # update takes. The one exception is qt6ct.conf, which needs an absolute path
-# inside it and is written instead; run this again after moving Basalt.
+# inside it and is written instead; run this again after moving desktop-base.
 #
-# Usage: basalt-link [--remove]
+# Usage: desktop-link [--remove]
 #   (none)    link everything; safe to run again
 #   --remove  remove the links into this checkout, and the written files
 #
 # The host's own files are never touched: hyprland.lua, hyprlock.conf,
 # hypridle.conf, hyprpaper.conf, shell.qml, Host.qml, ~/.zshrc, and the
-# drop-ins (kitty.d/, dunstrc.d/). Something already at a path Basalt links to
+# drop-ins (kitty.d/, dunstrc.d/). Something already at a path desktop-base links to
 # is replaced if it is a symlink or an empty directory, and otherwise moved
-# aside to <path>.pre-basalt, never deleted: btop and qalc, say, write a config
+# aside to <path>.pre-desktop, never deleted: btop and qalc, say, write a config
 # of their own the first time they run.
 set -euo pipefail
 
-basalt="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+desktop="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 bin="$HOME/.local/bin"
-marker="# Written by basalt-link"
+marker="# Written by desktop-link"
 
-# Link path -> file or directory in Basalt.
+# Link path -> file or directory in desktop-base.
 links=(
-  "$config/hypr/basalt=hypr"
-  "$config/quickshell/basalt=quickshell"
-  "$config/zsh/basalt=zsh"
+  "$config/hypr/desktop=hypr"
+  "$config/quickshell/desktop=quickshell"
+  "$config/zsh/desktop=zsh"
   "$config/dunst/dunstrc=dunst/dunstrc"
   "$config/kitty/kitty.conf=kitty/kitty.conf"
   "$config/starship.toml=starship/starship.toml"
@@ -40,12 +40,12 @@ links=(
   "$config/gtk-3.0/colors.css=gtk/gtk-3.0/colors.css"
   "$config/gtk-4.0/gtk.css=gtk/gtk-4.0/gtk.css"
   "$config/gtk-4.0/colors.css=gtk/gtk-4.0/colors.css"
-  "$config/fontconfig/conf.d/50-basalt.conf=fontconfig/50-basalt.conf"
+  "$config/fontconfig/conf.d/50-desktop.conf=fontconfig/50-desktop.conf"
   "$data/applications/yazi-open.desktop=applications/yazi-open.desktop"
   "$config/hyprland-mimeapps.list=applications/hyprland-mimeapps.list"
-  "$bin/basalt-screenshot=bin/basalt-screenshot"
-  "$bin/basalt-dpms=bin/basalt-dpms"
-  "$bin/basalt-gsettings=bin/basalt-gsettings"
+  "$bin/desktop-screenshot=bin/desktop-screenshot"
+  "$bin/desktop-dpms=bin/desktop-dpms"
+  "$bin/desktop-gsettings=bin/desktop-gsettings"
 )
 
 # Written path -> template; @COLORS@ becomes the absolute path of the palette.
@@ -65,17 +65,17 @@ clear_path() {
   elif [ -d "$dst" ] && [ -z "$(ls -A "$dst")" ]; then
     rmdir "$dst"
   elif [ -e "$dst" ]; then
-    if [ -e "$dst.pre-basalt" ] || [ -L "$dst.pre-basalt" ]; then
-      echo "basalt-link: $dst is in the way, and so is $dst.pre-basalt; move one and run again" >&2
+    if [ -e "$dst.pre-desktop" ] || [ -L "$dst.pre-desktop" ]; then
+      echo "desktop-link: $dst is in the way, and so is $dst.pre-desktop; move one and run again" >&2
       return 1
     fi
-    mv "$dst" "$dst.pre-basalt"
+    mv "$dst" "$dst.pre-desktop"
     moved+=("$dst")
   fi
 }
 
 link() {
-  local dst=$1 src=$basalt/$2
+  local dst=$1 src=$desktop/$2
   [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ] && return 0
   clear_path "$dst" || return 1
   mkdir -p "$(dirname "$dst")"
@@ -84,10 +84,10 @@ link() {
 }
 
 write() {
-  local dst=$1 src=$basalt/$2 content
+  local dst=$1 src=$desktop/$2 content
   content=$(
-    printf '%s from %s; run it again if Basalt moves.\n' "$marker" "$src"
-    sed "s|@COLORS@|$basalt/qt/base16.conf|" "$src"
+    printf '%s from %s; run it again if desktop-base moves.\n' "$marker" "$src"
+    sed "s|@COLORS@|$desktop/qt/base16.conf|" "$src"
   )
   if [ -f "$dst" ] && [ ! -L "$dst" ] && head -n1 "$dst" | grep -qF "$marker"; then
     [ "$(cat "$dst")" = "$content" ] && return 0
@@ -103,7 +103,7 @@ remove() {
   local entry dst
   for entry in "${links[@]}"; do
     dst=${entry%%=*}
-    if [ -L "$dst" ] && [[ $(readlink "$dst") == "$basalt"/* ]]; then
+    if [ -L "$dst" ] && [[ $(readlink "$dst") == "$desktop"/* ]]; then
       rm "$dst"
       echo "removed $dst"
     fi
@@ -124,7 +124,7 @@ case "${1:-}" in
     ;;
   "") ;;
   *)
-    echo "usage: basalt-link [--remove]" >&2
+    echo "usage: desktop-link [--remove]" >&2
     exit 2
     ;;
 esac
@@ -134,6 +134,6 @@ for entry in "${links[@]}"; do link "${entry%%=*}" "${entry#*=}" || fail=1; done
 for entry in "${written[@]}"; do write "${entry%%=*}" "${entry#*=}" || fail=1; done
 
 for dst in "${moved[@]}"; do
-  echo "moved aside: $dst -> $dst.pre-basalt"
+  echo "moved aside: $dst -> $dst.pre-desktop"
 done
 exit "$fail"

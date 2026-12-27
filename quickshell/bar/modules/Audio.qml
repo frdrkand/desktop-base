@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
-import qs.basalt.bar
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.theme
 
 // Audio module (Pipewire, default sink). Icon + percent. Scroll adjusts volume,
 // right-click toggles mute, left-click opens a popup with a slider, mute toggle,

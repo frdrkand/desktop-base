@@ -1,6 +1,6 @@
-# yazi's colours, from the base16 palette (written out literally; Basalt's
+# yazi's colours, from the base16 palette (written out literally; desktop-base's
 # theme.json is the canonical copy). The accent is the neutral base03, as
-# everywhere in Basalt.
+# everywhere in desktop-base.
 # See https://yazi-rs.github.io/docs/configuration/theme
 
 [app]

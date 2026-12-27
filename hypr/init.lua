@@ -1,7 +1,7 @@
--- Basalt's Hyprland config: one call from a host's hyprland.lua.
+-- desktop-base's Hyprland config: one call from a host's hyprland.lua.
 --
---   local basalt = require("basalt")
---   basalt.setup({
+--   local desktop = require("desktop")
+--   desktop.setup({
 --     display   = { ... },   -- declared monitors, or derived from what is plugged in
 --     programs  = { ... },   -- terminal, file manager, screenshot, the shell
 --     autostart = { ... },   -- what starts with the session, before the shell
@@ -13,12 +13,12 @@
 -- host overrides a setting by setting it again and adds binds and rules by
 -- adding them.
 --
--- Basalt is required as "basalt", so it lives at basalt/ next to the host's
+-- desktop-base is required as "desktop", so it lives at desktop/ next to the host's
 -- hyprland.lua: Hyprland puts the config file's directory on Lua's
 -- package.path. Each part is also a module of its own, which is what lets a
 -- terminal reach one:
 --
---   hyprctl eval 'require("basalt.columns").set("40 35 25")'
+--   hyprctl eval 'require("desktop.columns").set("40 35 25")'
 local M = {}
 
 -- The order is load-bearing:
@@ -43,10 +43,10 @@ local parts = {
 }
 
 function M.setup(opts)
-  require("basalt.config").set(opts or {})
-  require("basalt.display").apply()
+  require("desktop.config").set(opts or {})
+  require("desktop.display").apply()
   for i = 2, #parts do
-    require("basalt." .. parts[i])
+    require("desktop." .. parts[i])
   end
   return M
 end

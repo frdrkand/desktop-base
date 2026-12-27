@@ -1,5 +1,5 @@
--- Basalt's base16 palette, as bare six-digit hex without a leading '#'. The
--- default for basalt.setup()'s `palette`.
+-- desktop-base's base16 palette, as bare six-digit hex without a leading '#'. The
+-- default for desktop.setup()'s `palette`.
 --
 -- theme.json at the top of the repo is the canonical copy; this file, the
 -- QML defaults (HostConfig.qml), palette.conf and dunst/dunstrc repeat it, and

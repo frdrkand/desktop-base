@@ -1,5 +1,5 @@
 import QtQuick
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Small on/off switch. State always comes from the system (adapter powered, mute,
 // …), so this only reports intent via toggled() — it never flips itself.

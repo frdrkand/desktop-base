@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Tray icons that applications register at runtime (StatusNotifierItem) — Slack,
 // Nextcloud, nm-applet, Steam and the like. Unlike every other module in the

@@ -1,4 +1,4 @@
--- The options basalt.setup() takes, and their defaults. Every part reads its
+-- The options desktop.setup() takes, and their defaults. Every part reads its
 -- settings from here, so this file is the whole list of what a host can set
 -- without writing Hyprland config of its own.
 --
@@ -9,9 +9,9 @@ local M = {}
 
 local defaults = {
   -- The base16 palette, as bare six-digit hex without a leading '#'. Used for
-  -- the borders (colors.lua). The default is Basalt's own, the same values as
+  -- the borders (colors.lua). The default is desktop-base's own, the same values as
   -- palette.lua; a host passes its own table to recolour.
-  palette = nil, -- nil: require("basalt.palette")
+  palette = nil, -- nil: require("desktop.palette")
 
   -- The monitors, and the persistent workspaces bound to each.
   --
@@ -49,9 +49,9 @@ local defaults = {
   programs = {
     terminal = "kitty",
     fileManager = "kitty -e yazi",
-    -- Called with region | all | focused. basalt-screenshot is in Basalt's
+    -- Called with region | all | focused. desktop-screenshot is in desktop-base's
     -- bin/.
-    screenshot = "basalt-screenshot",
+    screenshot = "desktop-screenshot",
     -- Starts the resident quickshell instance, after `autostart`.
     shell = "qs",
     -- Sends it an IPC call: `<shellIpc> ipc call <target> <fn> ...`. Separate
@@ -102,10 +102,10 @@ function M.set(opts)
   for k, v in pairs(defaults) do c[k] = merge(v, opts[k]) end
   for k, v in pairs(opts) do
     if defaults[k] == nil and k ~= "palette" then
-      error("basalt.setup: unknown option '" .. tostring(k) .. "'")
+      error("desktop.setup: unknown option '" .. tostring(k) .. "'")
     end
   end
-  c.palette = opts.palette or require("basalt.palette")
+  c.palette = opts.palette or require("desktop.palette")
   current = c
 end
 

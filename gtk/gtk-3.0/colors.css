@@ -1,9 +1,9 @@
 /*
 * GTK Colors (GTK3)
-* Basalt's GTK palette: libadwaita's named colours from the base16 palette,
+* desktop-base's GTK palette: libadwaita's named colours from the base16 palette,
 * written out literally (theme.json is the canonical copy). Needs the
 * adw-gtk3-dark theme for GTK3; libadwaita (GTK4) reads it directly. See
-* gtk/README in Basalt for why, and how a host places it.
+* gtk/README in desktop-base for why, and how a host places it.
 * Colors are the shared base16 rice palette; accent is the neutral base03.
 * stylelint-disable at-rule-no-unknown
 */

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Wi-Fi page of the Settings window — our replacement for nm-connection-editor.
 // Lifted from the old NetworkManager overlay: all state comes from nmcli via

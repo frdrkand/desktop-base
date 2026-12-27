@@ -1,21 +1,21 @@
 import QtQuick
 import Quickshell
 
-// Everything a host can tell Basalt's shell, with the defaults it gets for not
+// Everything a host can tell desktop-base's shell, with the defaults it gets for not
 // saying. A host does not use this type directly: it provides a singleton named
 // Host at the root of its quickshell config that derives from it, and sets
 // only what differs.
 //
 //   // ~/.config/quickshell/Host.qml
 //   pragma Singleton
-//   import qs.basalt
+//   import qs.desktop
 //
 //   HostConfig {
 //     updatesStatus: ["snout", "has-updates", "--json"]
 //     updatesDetails: ["snout", "report", "--json"]
 //   }
 //
-// Every Basalt file reads it as `Host` (import qs), so a host's values, its
+// Every desktop-base file reads it as `Host` (import qs), so a host's values, its
 // overridden functions included, are what the shell sees. Host.qml is required:
 // one that sets nothing is `HostConfig {}`.
 Singleton {
@@ -59,7 +59,7 @@ Singleton {
   //
   // The bar's updates pill and the details window run commands rather than
   // knowing any package manager. Each prints one JSON document; the formats
-  // are in Basalt's README, under "The updates protocol".
+  // are in desktop-base's README, under "The updates protocol".
 
   // Polled every updatesInterval ms for the pill. Must be cheap and must never
   // start expensive work. Empty: no pill.

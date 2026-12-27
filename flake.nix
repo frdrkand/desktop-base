@@ -1,5 +1,5 @@
 {
-  description = "Basalt — a Hyprland and quickshell desktop: the config, the shell, and the hypr* tools around them";
+  description = "desktop-base — a Hyprland and quickshell desktop: the config, the shell, and the hypr* tools around them";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -29,7 +29,7 @@
         pkgs:
         import ./nix/checks.nix {
           inherit pkgs nixpkgs;
-          basalt = self.lib;
+          desktop = self.lib;
           module = self.nixosModules.default;
         }
       );

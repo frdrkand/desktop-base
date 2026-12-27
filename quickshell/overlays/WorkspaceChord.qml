@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Transient hint shown while a workspace chord submap is active (see the
 // WORKSPACE CHORDS section of hypr/binds.lua). Hyprland shows it

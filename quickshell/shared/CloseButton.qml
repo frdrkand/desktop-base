@@ -1,5 +1,5 @@
 import QtQuick
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Window close "×" for the shell's toplevel windows (Settings, Updates).
 // Hyprland draws no title bar, so without this a FloatingWindow can only be

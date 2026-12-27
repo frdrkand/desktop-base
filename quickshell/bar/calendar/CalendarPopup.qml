@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Calendar dropdown, ported from the design system's CalendarPopup
 // (ui_kits/status_bar/StatusBarScreen.jsx): Monday-first grid, muted weekday row,

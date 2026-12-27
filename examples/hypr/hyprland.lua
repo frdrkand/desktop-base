@@ -1,6 +1,6 @@
--- A host's Hyprland config: Basalt, set up for this machine, then anything of
--- the host's own. Basalt is linked (or copied) at ./basalt.
-require("basalt").setup({
+-- A host's Hyprland config: desktop-base, set up for this machine, then anything of
+-- the host's own. desktop-base is linked (or copied) at ./desktop.
+require("desktop").setup({
   -- Derived from what is connected: the built-in panel, then externals.
   display = { maxMonitors = 2 },
 
@@ -19,5 +19,5 @@ require("basalt").setup({
   touchpad = { natural_scroll = true },
 })
 
--- The host's own, after Basalt: a setting set again wins, binds add up.
+-- The host's own, after desktop-base: a setting set again wins, binds add up.
 hl.config({ cursor = { no_hardware_cursors = 0 } })

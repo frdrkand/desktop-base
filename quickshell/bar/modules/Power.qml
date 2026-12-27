@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.basalt.theme
+import qs.desktop.theme
 
 // Right-side power button. Because the bar lives in the same quickshell process as
 // the power menu, it calls powerMenu.toggle() directly (no `qs ipc call` hop like

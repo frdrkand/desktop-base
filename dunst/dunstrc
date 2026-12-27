@@ -1,4 +1,4 @@
-# Basalt's notifications: dunst, styled as the design system's NotificationCard.
+# desktop-base's notifications: dunst, styled as the design system's NotificationCard.
 #
 # The frosted glass is not dunst's doing: the blur behind it comes from the
 # `dunst-glass` layer rule in hypr/rules.lua, matching dunst's `notifications`
@@ -12,7 +12,7 @@
 # `dunstrc` does.)
 #
 # THE PALETTE is written out literally: dunst's ini has no variables. These
-# are Basalt's colours (theme.json, which `nix flake check` holds this file
+# are desktop-base's colours (theme.json, which `nix flake check` holds this file
 # to). The Nix lib recolours a copy for a host with a palette of its own.
 #
 # Colours with alpha are #rrggbbaa, the opposite byte order from QML. dunst's

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import qs.basalt.bar
-import qs.basalt.theme
+import qs.desktop.bar
+import qs.desktop.theme
 
 // The bar's updates pill. Answers one question, whether anything has an
 // update, from the host's status command (UpdatesStatus.qml), and shows it as
@@ -19,7 +19,7 @@ import qs.basalt.theme
 // shell is the window's "Check now", when the host offers one.
 Rectangle {
   id: root
-  property var window          // UpdatesWindow scope, from Basalt.qml
+  property var window          // UpdatesWindow scope, from Desktop.qml
 
   readonly property var st: UpdatesStatus
   readonly property var parts: st.details ? st.details.parts : []

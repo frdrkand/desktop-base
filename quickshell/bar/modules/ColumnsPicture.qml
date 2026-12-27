@@ -1,5 +1,5 @@
 import QtQuick
-import qs.basalt.theme
+import qs.desktop.theme
 
 // A column layout drawn as a picture: one bar per slice, as wide as its share
 // (1 2 1 is a narrow, a wide and a narrow bar). Used small on the bar

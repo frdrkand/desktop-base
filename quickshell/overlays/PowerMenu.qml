@@ -4,8 +4,8 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Io
-import qs.basalt.shared
-import qs.basalt.theme
+import qs.desktop.shared
+import qs.desktop.theme
 
 // Power menu: one large button per PowerActions entry (icon over label) in a
 // horizontal row, shown on the focused monitor as a layer-shell overlay.

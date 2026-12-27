@@ -1,4 +1,4 @@
-# Basalt
+# desktop-base
 
 A Hyprland desktop: the compositor config, a quickshell shell (bar, launcher,
 power menu, emoji picker, settings and updates windows), the hypr* tools and
@@ -8,15 +8,15 @@ match. One base16 palette and one design system across all of it: dark,
 monochrome chrome, near-square corners, colour only where something means
 something.
 
-Basalt is the shared part of a desktop that runs on more than one machine. A
+desktop-base is the shared part of a desktop that runs on more than one machine. A
 machine (a *host*) keeps only what is actually its own: its monitors, its
 commands, how it checks for updates, any bar items or binds of its own. It
-uses Basalt from plain files, or from Nix.
+uses desktop-base from plain files, or from Nix.
 
 ## What's in it
 
 ```
-hypr/            Hyprland's Lua config, as modules: require("basalt").setup{…}
+hypr/            Hyprland's Lua config, as modules: require("desktop").setup{…}
   init.lua         the entry point
   config.lua       every option, with its default
   display.lua      monitors and workspaces, declared or derived
@@ -29,8 +29,8 @@ hypr/            Hyprland's Lua config, as modules: require("basalt").setup{…}
   hypridle.conf    the lock path and sleep hook
   hyprpaper.conf   one wallpaper on every monitor
   wallpaper.svg    the wallpaper, and wallpaper.png / lockscreen.png rendered from it
-quickshell/      the shell, imported as qs.basalt
-  Basalt.qml       the entry point: bar, overlays, windows, IPC
+quickshell/      the shell, imported as qs.desktop
+  Desktop.qml      the entry point: bar, overlays, windows, IPC
   HostConfig.qml   everything a host can set, with its default
   bar/ overlays/ settings/ shared/ theme/ updates/ data/
 dunst/dunstrc    notifications
@@ -43,7 +43,7 @@ disktree/        the disk usage treemap's colours (an Omarchy colors.toml)
 gtk/ qt/         the palette for GTK (adw-gtk3) and Qt (qt6ct); gtk/README.md says why
 fontconfig/      the default faces
 applications/    folders from other programs open in nautilus (hyprland-mimeapps.list); yazi-open.desktop for "Open with"
-bin/             basalt-link, basalt-gsettings, basalt-screenshot, basalt-dpms
+bin/             desktop-link, desktop-gsettings, desktop-screenshot, desktop-dpms
 theme.json       the palette, fonts, icons, cursor and GTK theme: the canonical copy
 nix/             the NixOS module, the builders and the checks
 examples/        a host's side of everything, minimal
@@ -51,46 +51,46 @@ examples/        a host's side of everything, minimal
 
 ## Using it
 
-Every piece follows the same rule: Basalt's file holds what is shared, and the
-host's own file says what is not, then includes Basalt's.
+Every piece follows the same rule: desktop-base's file holds what is shared, and the
+host's own file says what is not, then includes desktop-base's.
 
-| Piece | Host's file | Includes Basalt by |
+| Piece | Host's file | Includes desktop-base by |
 |---|---|---|
-| Hyprland | `~/.config/hypr/hyprland.lua` | `require("basalt").setup{…}`, with Basalt at `~/.config/hypr/basalt` |
-| quickshell | `~/.config/quickshell/shell.qml`, `Host.qml` | `import qs.basalt`, with Basalt at `~/.config/quickshell/basalt` |
-| hyprlock | `~/.config/hypr/hyprlock.conf` | `source = ./basalt/palette.conf` and `./basalt/hyprlock.conf` |
-| hypridle | `~/.config/hypr/hypridle.conf` | `source = ./basalt/hypridle.conf` |
-| hyprpaper | `~/.config/hypr/hyprpaper.conf` | `$wallpaper = …`, then `source = ./basalt/hyprpaper.conf` |
-| dunst | `~/.config/dunst/dunstrc.d/*.conf` | `~/.config/dunst/dunstrc` *is* Basalt's |
-| kitty | `~/.config/kitty/kitty.d/*.conf` | `~/.config/kitty/kitty.conf` *is* Basalt's |
+| Hyprland | `~/.config/hypr/hyprland.lua` | `require("desktop").setup{…}`, with desktop-base at `~/.config/hypr/desktop` |
+| quickshell | `~/.config/quickshell/shell.qml`, `Host.qml` | `import qs.desktop`, with desktop-base at `~/.config/quickshell/desktop` |
+| hyprlock | `~/.config/hypr/hyprlock.conf` | `source = ./desktop/palette.conf` and `./desktop/hyprlock.conf` |
+| hypridle | `~/.config/hypr/hypridle.conf` | `source = ./desktop/hypridle.conf` |
+| hyprpaper | `~/.config/hypr/hyprpaper.conf` | `$wallpaper = …`, then `source = ./desktop/hyprpaper.conf` |
+| dunst | `~/.config/dunst/dunstrc.d/*.conf` | `~/.config/dunst/dunstrc` *is* desktop-base's |
+| kitty | `~/.config/kitty/kitty.d/*.conf` | `~/.config/kitty/kitty.conf` *is* desktop-base's |
 | zsh | `~/.zshrc` | `source …/zsh/init.zsh`, the host's lines, `source …/zsh/finish.zsh` |
-| starship, yazi, btop, fastfetch, qalc | — | `~/.config/starship.toml`, `~/.config/yazi/`, `~/.config/btop/btop.conf`, `~/.config/fastfetch/config.jsonc`, `~/.config/qalculate/qalc.cfg` *are* Basalt's |
-| disktree | — | `~/.config/omarchy/current/theme/colors.toml` *is* Basalt's |
-| GTK | — | `gtk-{3,4}.0/{gtk,colors}.css` linked into `~/.config`, and `basalt-gsettings` run once |
+| starship, yazi, btop, fastfetch, qalc | — | `~/.config/starship.toml`, `~/.config/yazi/`, `~/.config/btop/btop.conf`, `~/.config/fastfetch/config.jsonc`, `~/.config/qalculate/qalc.cfg` *are* desktop-base's |
+| disktree | — | `~/.config/omarchy/current/theme/colors.toml` *is* desktop-base's |
+| GTK | — | `gtk-{3,4}.0/{gtk,colors}.css` linked into `~/.config`, and `desktop-gsettings` run once |
 | Qt | — | `qt/qt6ct.conf` rendered into `~/.config/qt6ct/` with `@COLORS@` → `qt/base16.conf`, and `QT_QPA_PLATFORMTHEME=qt6ct` |
-| fonts | — | `fontconfig/50-basalt.conf` in `~/.config/fontconfig/conf.d/` |
-| scripts | — | `basalt-screenshot`, `basalt-dpms` (and `basalt-gsettings`) on `PATH` |
+| fonts | — | `fontconfig/50-desktop.conf` in `~/.config/fontconfig/conf.d/` |
+| scripts | — | `desktop-screenshot`, `desktop-dpms` (and `desktop-gsettings`) on `PATH` |
 
 `examples/` has each of the host's files.
 
-The mount points are fixed: Basalt's Lua is required as `basalt`, and its QML
-imports itself as `qs.basalt`, so each sits at `basalt/` in its config
+The mount points are fixed: desktop-base's Lua is required as `desktop`, and its QML
+imports itself as `qs.desktop`, so each sits at `desktop/` in its config
 directory.
 
 ### From plain files
 
-Clone Basalt (a git submodule pins a revision) and put it in place:
+Clone desktop-base (a git submodule pins a revision) and put it in place:
 
 ```sh
-~/src/basalt/bin/basalt-link
+~/src/desktop-base/bin/desktop-link
 ```
 
 It links every shared file and directory above into `~/.config` (and the
-scripts into `~/.local/bin`), so updating Basalt is updating the clone. It
+scripts into `~/.local/bin`), so updating desktop-base is updating the clone. It
 never touches the host's own files; something already at one of its paths is
-replaced if it is a symlink and otherwise moved aside to `<path>.pre-basalt`.
-`basalt-link --remove` takes it all out again. Then copy the host's files from
-`examples/`, make them yours, and run `basalt-gsettings` once from a desktop
+replaced if it is a symlink and otherwise moved aside to `<path>.pre-desktop`.
+`desktop-link --remove` takes it all out again. Then copy the host's files from
+`examples/`, make them yours, and run `desktop-gsettings` once from a desktop
 session.
 
 What has to be installed: Hyprland 0.55 or later (the Lua config), quickshell
@@ -107,9 +107,9 @@ One module is the whole of it:
 
 ```nix
 {
-  imports = [ inputs.basalt.nixosModules.default ];
+  imports = [ inputs.desktop-base.nixosModules.default ];
 
-  basalt = {
+  desktop = {
     enable = true;
     display.outputs = [
       { name = "DP-1"; mode = "2560x1440@60"; position = "1920x0"; }
@@ -126,14 +126,14 @@ One module is the whole of it:
 ```
 
 Every program is wrapped so its config comes from the store, recoloured into
-`basalt.theme`, and nothing under `~/.config` is read, except GTK's and Qt's
+`desktop.theme`, and nothing under `~/.config` is read, except GTK's and Qt's
 few files, which nothing else can deliver: those are linked into `$HOME` by
 systemd user tmpfiles on every switch. Hyprland starts through UWSM by default.
 
 | Option | Default | What it does |
 |---|---|---|
-| `basalt.enable` | `false` | Everything below. |
-| `.theme.{palette,fonts,cursor}` | Basalt's `theme.json` | The look, everywhere. |
+| `desktop.enable` | `false` | Everything below. |
+| `.theme.{palette,fonts,cursor}` | desktop-base's `theme.json` | The look, everywhere. |
 | `.display.outputs` | `null` | Declared monitors, in layout order; null derives them from what is connected. |
 | `.autostart` | hyprpaper, hypridle, dunst, hyprpolkitagent | What starts with the session, before the shell. |
 | `.hyprland.{settings,extraConfig,withUWSM}` | | More `setup()` options; Lua of the host's own after it. |
@@ -159,8 +159,8 @@ piece in the store from a host's settings, and wraps and installs nothing.
 ```nix
 { inputs, pkgs, ... }:
 let
-  basalt = inputs.basalt.lib;
-  hyprland = basalt.hyprlandConfig {
+  desktop = inputs.desktop-base.lib;
+  hyprland = desktop.hyprlandConfig {
     inherit pkgs;
     settings = {
       display.outputs = [
@@ -169,7 +169,7 @@ let
       autostart = [ "hyprpaper" "hypridle" "dunst" ];
     };
   };
-  shell = basalt.quickshellConfig {
+  shell = desktop.quickshellConfig {
     inherit pkgs;
     settings.updatesStatus = [ "snout" "has-updates" "--json" ];
   };
@@ -182,22 +182,22 @@ in
 
 | Builder | Makes |
 |---|---|
-| `hyprlandConfig { pkgs, settings, extraConfig }` | a directory with `hyprland.lua` and `basalt/`; `settings` are `setup()`'s options, `extraConfig` is Lua run after it |
+| `hyprlandConfig { pkgs, settings, extraConfig }` | a directory with `hyprland.lua` and `desktop/`; `settings` are `setup()`'s options, `extraConfig` is Lua run after it |
 | `quickshellConfig { pkgs, settings, host, shell, extraFiles }` | a directory for `quickshell --path`; `settings` become `Host.qml`, or pass a `host` file of your own |
-| `hyprlockConf`, `hypridleConf`, `hyprpaperConf` | the complete file, sourcing Basalt's from the store, then `extraConfig` |
+| `hyprlockConf`, `hypridleConf`, `hyprpaperConf` | the complete file, sourcing desktop-base's from the store, then `extraConfig` |
 | `dunstrc { pkgs, palette, fonts, extraConfig }` | the complete file for `dunst -config`, recoloured |
 | `wallpaper { pkgs, palette, width, height }` | the wallpaper PNG, in any palette and size |
-| `scripts { pkgs }` | `basalt-screenshot` and `basalt-dpms`, with their dependencies |
+| `scripts { pkgs }` | `desktop-screenshot` and `desktop-dpms`, with their dependencies |
 | `verifyHyprland`, `lintQuickshell { pkgs, config }` | checks for a host's own `nix flake check` |
 | `theme` | the default palette and fonts (`theme.json`) |
 
-Every builder takes the host's `pkgs`, so Basalt pins no nixpkgs of its own.
+Every builder takes the host's `pkgs`, so desktop-base pins no nixpkgs of its own.
 
 ## Configuring
 
 ### Hyprland
 
-`basalt.setup()` takes the options in [`hypr/config.lua`](hypr/config.lua),
+`desktop.setup()` takes the options in [`hypr/config.lua`](hypr/config.lua),
 each with its default and what it does:
 
 - **`display`** — the monitors. *Declared* (`outputs`, in layout order, each
@@ -214,12 +214,12 @@ each with its default and what it does:
 - **`palette`**, **`keyboard`**, **`touchpad`**.
 
 Anything else is the host's Lua after `setup()`. A setting set again wins,
-binds and rules add up, and `hl.unbind` frees a key Basalt took.
+binds and rules add up, and `hl.unbind` frees a key desktop-base took.
 
 Each part is a module of its own, so a terminal can reach one:
 
 ```sh
-hyprctl eval 'require("basalt.columns").set("40 35 25")'
+hyprctl eval 'require("desktop.columns").set("40 35 25")'
 ```
 
 ### The shell
@@ -229,11 +229,11 @@ lists everything a host can set: the palette and fonts, the launcher's ignored
 apps and how it starts an application (`launchCommand`, or override
 `launch(entry)`), the three updates commands, and `barItems`, components of
 the host's own placed in the bar before the tray. `shell.qml` places
-`Basalt {}` beside anything else of the host's.
+`Desktop {}` beside anything else of the host's.
 
 The bar reads the monitor layout Hyprland settled on, from a state file
 `display.lua` writes at every config load
-(`$XDG_RUNTIME_DIR/basalt-display.state`), so the shell never repeats the
+(`$XDG_RUNTIME_DIR/desktop-display.state`), so the shell never repeats the
 ordering rule.
 
 ### The palette
@@ -241,9 +241,9 @@ ordering rule.
 `theme.json` is the canonical palette, fonts, icons, cursor and GTK theme. It
 is repeated in each config's own syntax (`palette.lua`, `palette.conf`,
 `HostConfig.qml`, and written out literally in dunst's, kitty's, starship's,
-yazi's, GTK's, Qt's and disktree's files, fontconfig and `basalt-gsettings`),
+yazi's, GTK's, Qt's and disktree's files, fontconfig and `desktop-gsettings`),
 and `nix flake check` fails if any of them stops agreeing. With the NixOS module,
-`basalt.theme` recolours all of it. A plain-files host with a palette of its
+`desktop.theme` recolours all of it. A plain-files host with a palette of its
 own passes it to `setup()` and `Host.qml` and sources its own `palette.conf`;
 the literal files it would have to copy.
 
@@ -333,7 +333,7 @@ against `theme.json`, the scripts (shellcheck), the wallpaper, and every
 generated `.conf`.
 
 To try a change on a running session, point quickshell at a directory holding
-a host's `shell.qml` and `Host.qml` and a `basalt` link to your checkout:
+a host's `shell.qml` and `Host.qml` and a `desktop` link to your checkout:
 `quickshell -p <dir>`.
 
 ## License
